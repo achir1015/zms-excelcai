@@ -1,0 +1,308 @@
+/* 虛擬 Excel（1280×720，外層用 transform 縮放） */
+.xl-wrap { position: relative; overflow: hidden; margin: 0 auto; border-radius: 10px; background: #000; }
+.xl-box { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; font-family: "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; font-size: 13px; color: #1f1f1f; outline: none; user-select: none; -webkit-user-select: none; }
+.xl-box * { box-sizing: border-box; }
+.xl-box button { font: inherit; color: inherit; cursor: default; background: none; border: 0; padding: 0; }
+.xl-box input, .xl-box select { font: inherit; user-select: text; -webkit-user-select: text; }
+.xl-screen { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.grow { flex: 1; }
+.xl-muted { color: #777; }
+
+/* ---------- 關機狀態：房間、螢幕、主機 ---------- */
+.xl-room { position: absolute; inset: 0; background: linear-gradient(#e9e4da 0 70%, #b89a74 70%); }
+.xl-desk { position: absolute; left: 0; right: 0; top: 70%; height: 30%; background: linear-gradient(#a7845c, #8c6a45); }
+.xl-monitor { position: absolute; left: 330px; top: 70px; width: 620px; height: 400px; background: #222; border-radius: 14px; padding: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.xl-monitor::after { content: ''; position: absolute; left: 270px; bottom: -60px; width: 80px; height: 62px; background: linear-gradient(#333, #222); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.xl-mscreen { width: 100%; height: 100%; background: #050505; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.xl-hint { color: #666; font-size: 15px; }
+.xl-mpower { position: absolute; right: 22px; bottom: -2px; width: 26px; height: 18px; color: #9aa !important; font-size: 12px !important; border-radius: 4px; background: #333 !important; }
+.xl-mpower:hover { background: #444 !important; }
+.xl-tower { position: absolute; left: 1010px; top: 150px; width: 150px; height: 360px; background: linear-gradient(90deg, #2c2c2c, #3b3b3b); border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.xl-slot { position: absolute; left: 25px; top: 40px; width: 100px; height: 10px; background: #111; border-radius: 3px; }
+.xl-tpower { position: absolute; left: 50px; top: 90px; width: 50px; height: 50px; border-radius: 50% !important; background: #1b1b1b !important; color: #6cf !important; font-size: 24px !important; border: 3px solid #555 !important; }
+.xl-tpower:hover { box-shadow: 0 0 12px #6cf; }
+.xl-led { position: absolute; left: 70px; top: 160px; width: 10px; height: 10px; border-radius: 50%; background: #333; }
+.xl-monitor.lap { left: 360px; top: 90px; width: 560px; height: 350px; border-radius: 14px 14px 4px 4px; }
+.xl-monitor.lap::after { display: none; }
+.xl-lapbase { position: absolute; left: 300px; top: 440px; width: 680px; height: 90px; background: linear-gradient(#c8c8c8, #9d9d9d); border-radius: 4px 4px 18px 18px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.xl-kbd { position: absolute; left: 60px; top: 14px; right: 60px; height: 50px; background: repeating-linear-gradient(90deg, #333 0 30px, #555 30px 33px); border-radius: 4px; opacity: .85; }
+.xl-lpower { position: absolute; right: 18px; top: 14px; width: 30px; height: 26px; background: #333 !important; color: #6cf !important; border-radius: 4px !important; font-size: 14px !important; }
+
+/* ---------- 開機、關機、鎖定 ---------- */
+.xl-boot { position: absolute; inset: 0; background: #000; color: #ddd; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; font-size: 20px; }
+.xl-winlogo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 110px; height: 110px; }
+.xl-winlogo i { background: #2b9bf4; }
+.xl-winlogo.sm { width: 20px; height: 20px; gap: 2px; }
+.xl-spin { width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: #fff; animation: xlspin 1s linear infinite; }
+@keyframes xlspin { to { transform: rotate(360deg); } }
+.xl-lock { position: absolute; inset: 0; background: linear-gradient(135deg, #1d4f91, #3a8ad6 50%, #75b9f0); color: #fff; text-align: center; padding-top: 150px; }
+.xl-time { font-size: 120px; font-weight: 300; }
+.xl-date { font-size: 28px; }
+.xl-unlock { margin-top: 160px; font-size: 18px; opacity: .85; }
+
+/* ---------- 桌面 ---------- */
+.xl-desktop { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, #7bb4ef, #2c6cc4 60%, #1c4b93); }
+.xl-icons { position: absolute; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.xl-dicon { width: 86px; height: 92px; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff !important; border-radius: 6px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.xl-dicon:hover { background: rgba(255,255,255,.18) !important; }
+.xl-ico { font-size: 34px; }
+.xl-xicon, .xl-wicon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background: #107c41; color: #fff; font-weight: 800; font-size: 22px; box-shadow: inset -8px 0 0 rgba(0,0,0,.15); }
+.xl-wicon { background: #185abd; }
+.xl-xicon.sm { width: 20px; height: 20px; font-size: 12px; border-radius: 3px; }
+.xl-taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: rgba(236,240,246,.94); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; border-top: 1px solid #ccd; z-index: 5; }
+.xl-taskbar .xl-tbgrow { position: absolute; }
+.xl-start, .xl-tbapp { width: 38px; height: 34px; display: inline-flex !important; align-items: center; justify-content: center; border-radius: 5px; }
+.xl-start:hover, .xl-tbapp:hover { background: #fff !important; }
+.xl-tbapp.on { box-shadow: inset 0 -3px 0 #107c41; }
+.xl-clock { position: absolute; right: 14px; font-size: 11px; text-align: right; line-height: 1.3; }
+.xl-startmenu { position: absolute; left: 340px; bottom: 50px; width: 600px; height: 520px; background: rgba(246,248,252,.98); border-radius: 10px; box-shadow: 0 16px 50px rgba(0,0,0,.35); padding: 24px 30px; z-index: 30; }
+.xl-sm-title { font-weight: 600; margin-bottom: 14px; }
+.xl-sm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.xl-sm-grid button { display: flex !important; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px !important; border-radius: 6px; }
+.xl-sm-grid button:hover { background: #fff !important; }
+.xl-sm-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; border-top: 1px solid #dde; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; background: #eef1f6; border-radius: 0 0 10px 10px; }
+.xl-sm-power { width: 38px; height: 38px; border-radius: 6px; font-size: 18px !important; }
+.xl-sm-power:hover { background: #fff !important; }
+.xl-powermenu { position: absolute; right: 20px; bottom: 64px; background: #fff; border-radius: 8px; box-shadow: 0 8px 26px rgba(0,0,0,.3); padding: 6px; display: flex; flex-direction: column; }
+.xl-powermenu button { padding: 8px 26px 8px 14px !important; text-align: left; border-radius: 4px; }
+.xl-powermenu button:hover { background: #e8eef8 !important; }
+
+/* ---------- 視窗 ---------- */
+.xl-window { position: absolute; left: 80px; top: 30px; width: 1120px; height: 620px; background: #fff; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.4); overflow: hidden; display: flex; flex-direction: column; z-index: 10; }
+.xl-window.full { left: 0; top: 0; width: 1280px; height: 680px; border-radius: 0; }
+.xl-titlebar { height: 30px; flex: none; display: flex; align-items: center; gap: 4px; padding-left: 10px; background: #107c41; color: #fff; }
+.xl-title { font-size: 12.5px; white-space: nowrap; }
+.xl-qa { width: 28px; height: 26px; border-radius: 4px; font-size: 14px !important; }
+.xl-qa:hover, .xl-wb:hover { background: rgba(255,255,255,.2) !important; }
+.xl-wb { width: 46px; height: 30px; font-size: 13px !important; }
+.xl-wb.close:hover { background: #c42b1c !important; }
+.xl-tabs { height: 28px; flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 8px; background: #107c41; }
+.xl-tabs button { height: 26px; padding: 0 14px !important; color: #fff !important; border-radius: 4px 4px 0 0; font-size: 13px !important; }
+.xl-tabs button:hover { background: rgba(255,255,255,.15) !important; }
+.xl-tabs button.on { background: #f3f3f3 !important; color: #107c41 !important; font-weight: 600; }
+.xl-tabs button.file { background: #0b5e31 !important; }
+.xl-tabs button.ctx { color: #ffe27a !important; }
+.xl-tabs button.ctx.on { color: #107c41 !important; }
+.xl-ribbon { height: 94px; flex: none; display: flex; background: #f3f3f3; border-bottom: 1px solid #d6d6d6; padding: 3px 4px 0; overflow: hidden; }
+.xl-group { display: flex; flex-direction: column; padding: 0 6px; border-right: 1px solid #dadada; }
+.xl-gbody { height: 70px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 1px 2px; }
+.xl-gname { height: 18px; font-size: 11px; color: #666; text-align: center; white-space: nowrap; }
+.xl-sep { width: 0; height: 0; }
+.xl-rb { position: relative; height: 22px; min-width: 24px; display: inline-flex !important; align-items: center; gap: 2px; padding: 0 3px !important; border-radius: 3px; border: 1px solid transparent !important; white-space: nowrap; }
+.xl-rb:hover, .xl-combo:hover { background: #e1efe6 !important; border-color: #c4e0cd !important; }
+.xl-rb.on { background: #cfe6d7 !important; border-color: #9ccbad !important; }
+.xl-rb.dis { opacity: .45; }
+.xl-rb .i { font-size: 14px; min-width: 16px; text-align: center; }
+.xl-rb.big { height: 70px; flex-direction: column; justify-content: center; padding: 2px 6px !important; min-width: 52px; max-width: 84px; white-space: normal; }
+.xl-rb.big .i { font-size: 26px; }
+.xl-rb.big .n { font-size: 11.5px; line-height: 1.15; text-align: center; }
+.xl-rb .dd { font-size: 10px; color: #555; padding: 0 2px; border-radius: 2px; }
+.xl-rb .dd[data-t]:hover { background: #b8d9c3; }
+.xl-combo { height: 22px; min-width: 52px; padding: 0 6px !important; border: 1px solid #c8c8c8 !important; background: #fff !important; border-radius: 3px; text-align: left; font-size: 12px !important; }
+.xl-combo.wide { min-width: 108px; }
+.xl-fillic { border-bottom: 4px solid #ff0; line-height: 1; }
+.xl-fbar { height: 30px; flex: none; display: flex; align-items: center; gap: 4px; padding: 3px 6px; background: #fff; border-bottom: 1px solid #d6d6d6; }
+.xl-namebox { width: 100px; height: 24px; border: 1px solid #c8c8c8; padding: 0 6px; font-size: 13px; outline: none; }
+.xl-namebox:focus, .xl-fbarin:focus { border-color: #107c41; }
+.xl-fbtns { display: flex; align-items: center; gap: 2px; color: #777; padding: 0 4px; }
+.xl-fbtns button { width: 24px; height: 24px; border-radius: 3px; }
+.xl-fbtns button:hover { background: #e7e7e7 !important; }
+.xl-fx i { font-family: "Times New Roman", serif; font-style: italic; font-weight: 700; }
+.xl-fbarin { flex: 1; height: 24px; border: 1px solid #c8c8c8; padding: 0 8px; font-size: 13.5px; outline: none; font-family: Consolas, "Microsoft JhengHei", monospace !important; }
+.xl-main { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+
+/* ---------- 工作表格線 ---------- */
+.xl-grid { position: absolute; left: 0; top: 0; bottom: 0; right: 0; overflow: hidden; }
+.xl-corner { position: absolute; left: 0; top: 0; width: 40px; height: 22px; background: #f3f3f3; border-right: 1px solid #c8c8c8; border-bottom: 1px solid #c8c8c8; color: #b0b0b0; font-size: 10px; text-align: right; padding: 8px 2px 0 0; line-height: 1; }
+.xl-colhdr { position: absolute; left: 40px; top: 0; right: 16px; height: 22px; overflow: hidden; background: #f3f3f3; border-bottom: 1px solid #c8c8c8; }
+.xl-ch { position: absolute; top: 0; height: 22px; border-right: 1px solid #d4d4d4; text-align: center; line-height: 22px; color: #444; font-size: 12.5px; }
+.xl-ch.on { background: #d3e7da; color: #0e6b36; font-weight: 600; border-bottom: 2px solid #107c41; }
+.xl-edge { position: absolute; right: -4px; top: 0; width: 8px; height: 100%; cursor: col-resize; z-index: 2; }
+.xl-rowhdr { position: absolute; left: 0; top: 22px; width: 40px; bottom: 16px; overflow: hidden; background: #f3f3f3; border-right: 1px solid #c8c8c8; }
+.xl-rh { position: absolute; left: 0; width: 40px; border-bottom: 1px solid #d4d4d4; text-align: center; color: #444; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.xl-rh.on { background: #d3e7da; color: #0e6b36; font-weight: 600; border-right: 2px solid #107c41; }
+.xl-redge { position: absolute; left: 0; bottom: -4px; height: 8px; width: 100%; cursor: row-resize; z-index: 2; }
+.xl-outline { position: absolute; left: 0; top: 0; width: 40px; height: 22px; display: flex; z-index: 3; background: #f3f3f3; }
+.xl-outline button { flex: 1; font-size: 10px !important; border: 1px solid #bbb !important; margin: 3px 1px; background: #fff !important; }
+.xl-outline button.on { background: #cfe6d7 !important; }
+.xl-cells { position: absolute; left: 40px; top: 22px; overflow: hidden; font-size: 13.5px; cursor: cell; }
+.xl-c { position: absolute; padding: 0 3px; white-space: nowrap; overflow: hidden; display: flex; align-items: flex-end; padding-bottom: 2px; border-right: 1px solid #e1e1e1; border-bottom: 1px solid #e1e1e1; line-height: 1.2; }
+.xl-grid.nogrid .xl-c { border-color: transparent; }
+.xl-c.al-right { justify-content: flex-end; }
+.xl-c.al-center { justify-content: center; }
+.xl-c.al-left { justify-content: flex-start; }
+.xl-c.filled { background: #fff; z-index: 0; }
+.xl-c.wrap { white-space: normal; align-items: flex-start; padding-top: 2px; }
+.xl-c.err { color: #c00000; }
+.xl-c.note::after { content: ''; position: absolute; right: 0; top: 0; border: 4px solid transparent; border-top-color: #c00000; border-right-color: #c00000; }
+.xl-c > span { position: relative; }
+.xl-bar { position: absolute; left: 1px; top: 2px; bottom: 2px; }
+.xl-icn { margin-right: auto; font-size: 12px; }
+.xl-fbtn { position: absolute !important; right: 1px; bottom: 1px; width: 17px; height: 17px; border: 1px solid #b4b4b4 !important; background: #fff !important; font-size: 10px !important; line-height: 1; border-radius: 2px; z-index: 2; }
+.xl-fbtn.on { color: #107c41; border-color: #107c41 !important; }
+.xl-selfill { position: absolute; background: rgba(33,115,70,.14); pointer-events: none; z-index: 3; }
+.xl-sel { position: absolute; border: 2px solid #107c41; pointer-events: none; z-index: 4; }
+.xl-actcell { position: absolute; background: #fff; mix-blend-mode: multiply; pointer-events: none; z-index: 2; }
+.xl-fill { position: absolute; width: 8px; height: 8px; background: #107c41; border: 1px solid #fff; z-index: 6; cursor: crosshair; }
+.xl-fillprev { position: absolute; border: 2px dashed #555; pointer-events: none; z-index: 5; }
+.xl-ants { position: absolute; pointer-events: none; z-index: 5; border: 2px dashed #107c41; animation: xlants .6s linear infinite; }
+@keyframes xlants { 50% { border-color: #5fc08a; } }
+.xl-refbox { position: absolute; pointer-events: none; z-index: 4; border: 2px solid; }
+.xl-refbox.k0 { border-color: #2f5ad8; background: rgba(47,90,216,.08); }
+.xl-refbox.k1 { border-color: #c0392b; background: rgba(192,57,43,.08); }
+.xl-refbox.k2 { border-color: #8e44ad; background: rgba(142,68,173,.08); }
+.xl-refbox.k3 { border-color: #16a085; background: rgba(22,160,133,.08); }
+.xl-dvbtn { position: absolute !important; width: 17px; background: #f1f1f1 !important; border: 1px solid #aaa !important; z-index: 6; font-size: 10px !important; }
+.xl-trace { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 7; }
+.xl-notebox { position: absolute; z-index: 8; background: #fffbe0; border: 1px solid #9a8c3a; padding: 4px 8px; max-width: 220px; font-size: 12px; box-shadow: 2px 2px 6px rgba(0,0,0,.2); white-space: pre-wrap; }
+.xl-editor, .xl-ime { position: absolute; z-index: 9; border: 2px solid #107c41; padding: 0 3px; outline: none; background: #fff; font-size: inherit; }
+.xl-ime { opacity: 0; border: 0; caret-color: transparent; }
+.xl-fnhelp { position: absolute; z-index: 10; background: #fffff0; border: 1px solid #b5b5a0; padding: 4px 8px; font-size: 12px; box-shadow: 2px 2px 6px rgba(0,0,0,.2); max-width: 460px; }
+.xl-fzv { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px solid #888; z-index: 5; }
+.xl-fzh { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px solid #888; z-index: 5; }
+.xl-vscroll { position: absolute; right: 0; top: 22px; bottom: 16px; width: 16px; background: #f5f5f5; border-left: 1px solid #ddd; display: flex; flex-direction: column; }
+.xl-hscroll { position: absolute; left: 40px; right: 16px; bottom: 0; height: 16px; background: #f5f5f5; border-top: 1px solid #ddd; display: flex; }
+.xl-vscroll span, .xl-hscroll span { flex: 1; }
+.xl-vscroll button, .xl-hscroll button { width: 16px; height: 16px; font-size: 8px !important; color: #777 !important; }
+.xl-vscroll button:hover, .xl-hscroll button:hover { background: #ddd !important; }
+
+/* ---------- 圖表 ---------- */
+.xl-chart { position: absolute; z-index: 6; background: #fff; border: 1px solid #d0d0d0; }
+.xl-chart.on { border: 2px solid #107c41; box-shadow: 0 0 0 3px rgba(16,124,65,.15); }
+.xl-chart svg { display: block; pointer-events: none; }
+.xl-chart svg text[data-t] { pointer-events: auto; }
+.xl-chbtn { position: absolute !important; right: -30px; top: 4px; width: 24px; height: 24px; background: #fff !important; border: 1px solid #aaa !important; border-radius: 3px; font-size: 16px !important; color: #107c41 !important; font-weight: 700; }
+
+/* ---------- 工作表索引標籤、狀態列 ---------- */
+.xl-sheets { height: 26px; flex: none; display: flex; align-items: stretch; background: #f3f3f3; border-top: 1px solid #d6d6d6; padding-left: 4px; }
+.xl-snav { width: 24px; color: #888 !important; font-size: 10px !important; }
+.xl-stab { padding: 0 16px !important; border-right: 1px solid #d6d6d6 !important; font-size: 13px !important; color: #333 !important; }
+.xl-stab:hover { background: #e6e6e6 !important; }
+.xl-stab.on { background: #fff !important; color: #107c41 !important; font-weight: 600; box-shadow: inset 0 -3px 0 #107c41; }
+.xl-sname { width: 100px; border: 1px solid #107c41; padding: 0 6px; outline: none; }
+.xl-sadd { width: 30px; font-size: 18px !important; color: #555 !important; border-radius: 50%; }
+.xl-sadd:hover { background: #e2e2e2 !important; }
+.xl-status { height: 24px; flex: none; display: flex; align-items: center; gap: 6px; background: #f3f3f3; border-top: 1px solid #e2e2e2; padding: 0 10px; font-size: 12px; color: #444; }
+.xl-status button { padding: 0 6px !important; border-radius: 3px; }
+.xl-status button:hover { background: #e2e2e2 !important; }
+.xl-stat { margin-right: 12px; }
+.xl-zbar { width: 100px; height: 4px; background: #ccc; border-radius: 2px; overflow: hidden; }
+.xl-zbar i { display: block; height: 100%; background: #555; }
+.xl-recstop { width: 18px; height: 18px; color: #c00 !important; font-size: 12px !important; border: 1px solid #c00 !important; }
+
+/* ---------- 選單 ---------- */
+.xl-menu { position: absolute; z-index: 50; background: #fff; border: 1px solid #c6c6c6; box-shadow: 0 6px 20px rgba(0,0,0,.22); padding: 4px; min-width: 190px; display: flex; flex-direction: column; border-radius: 4px; max-height: 520px; overflow-y: auto; }
+.xl-menu > button, .xl-menu label { text-align: left; padding: 6px 14px !important; border-radius: 3px; white-space: nowrap; display: block; }
+.xl-menu > button:hover, .xl-menu label:hover { background: #e1efe6 !important; }
+.xl-menu hr { border: 0; border-top: 1px solid #e0e0e0; margin: 3px 0; }
+.xl-menu.colors { flex-direction: row; flex-wrap: wrap; width: 196px; min-width: 0; gap: 4px; padding: 8px; }
+.xl-sw { width: 32px; height: 26px; border: 1px solid #999 !important; border-radius: 3px; font-size: 11px !important; padding: 0 !important; }
+.xl-sw:hover { outline: 2px solid #107c41; }
+.xl-sw.none { width: 70px; background: #fff !important; }
+.xl-menu.flt { width: 270px; }
+.xl-fsub { margin: 2px 0 4px 18px; border-left: 2px solid #cfe6d7; display: flex; flex-direction: column; }
+.xl-fsub button { text-align: left; padding: 4px 10px !important; }
+.xl-fsub button:hover { background: #e1efe6 !important; }
+.xl-flist { max-height: 190px; overflow-y: auto; border: 1px solid #ddd; margin: 4px 6px; padding: 2px 0; }
+.xl-flist label { padding: 3px 8px !important; }
+.xl-fbtns2 { display: flex; justify-content: flex-end; gap: 6px; padding: 6px; }
+.xl-fbtns2 button, .xl-dbtns button, .xl-bsbtn { min-width: 76px; height: 28px; border: 1px solid #b9b9b9 !important; border-radius: 4px; background: #fdfdfd !important; padding: 0 12px !important; }
+.xl-fbtns2 button.pri, .xl-dbtns button.pri { background: #107c41 !important; border-color: #107c41 !important; color: #fff !important; }
+.xl-fbtns2 button:hover, .xl-dbtns button:hover { filter: brightness(.95); }
+.xl-menu.chel b { padding: 4px 10px; }
+
+/* ---------- 對話框 ---------- */
+.xl-modal { position: absolute; inset: 0; z-index: 60; background: rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; }
+.xl-dlg { min-width: 420px; max-width: 640px; background: #fff; border: 1px solid #9a9a9a; box-shadow: 0 12px 40px rgba(0,0,0,.35); border-radius: 6px; overflow: hidden; }
+.xl-dlg.msg { min-width: 360px; }
+.xl-dtitle { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 14px; font-weight: 600; background: #fafafa; border-bottom: 1px solid #e3e3e3; }
+.xl-dtitle button { width: 34px; height: 28px; border-radius: 3px; }
+.xl-dtitle button:hover { background: #c42b1c !important; color: #fff !important; }
+.xl-dbody { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; max-height: 470px; overflow-y: auto; }
+.xl-dbody p { margin: 0; line-height: 1.6; }
+.xl-dbody .xl-err { color: #c00000; font-weight: 600; }
+.xl-dfield { display: flex; align-items: center; gap: 10px; }
+.xl-dfield > span { width: 140px; flex: none; color: #333; }
+.xl-dfield input, .xl-dfield select { flex: 1; height: 28px; border: 1px solid #b9b9b9; border-radius: 3px; padding: 0 6px; outline: none; }
+.xl-dfield select[size] { height: auto; }
+.xl-dfield input:focus, .xl-dfield select:focus { border-color: #107c41; box-shadow: 0 0 0 1px #107c41; }
+.xl-dchk { display: flex; align-items: center; gap: 8px; }
+.xl-dbtns { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px 14px; }
+.xl-ntable { border-collapse: collapse; width: 100%; }
+.xl-ntable th, .xl-ntable td { border: 1px solid #ddd; padding: 4px 10px; text-align: left; }
+.xl-fxhelp { background: #f6f9f7; border: 1px solid #d7e6dc; padding: 8px; border-radius: 4px; }
+
+/* ---------- 檔案（後台） ---------- */
+.xl-bs { flex: 1; display: flex; min-height: 0; }
+.xl-bsside { width: 200px; background: #107c41; display: flex; flex-direction: column; padding-top: 6px; }
+.xl-bsside button { color: #fff !important; text-align: left; padding: 10px 22px !important; font-size: 14px !important; }
+.xl-bsside button:hover { background: rgba(255,255,255,.15) !important; }
+.xl-bsside button.on { background: #0b5e31 !important; }
+.xl-bsside .back { font-size: 20px !important; }
+.xl-bsmain { flex: 1; padding: 20px 40px; overflow: auto; background: #fff; }
+.xl-bsmain h2 { font-weight: 300; font-size: 30px; margin: 0 0 18px; }
+.xl-bsform { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+.xl-bsform label { display: flex; flex-direction: column; gap: 4px; }
+.xl-bsform input, .xl-bsform select { height: 30px; border: 1px solid #b9b9b9; border-radius: 3px; padding: 0 8px; }
+.xl-bsbtn { height: 36px !important; align-self: flex-start; }
+.xl-bsbtn.big { width: 110px; height: 80px !important; font-size: 16px !important; }
+.xl-bsbtn:hover { background: #e1efe6 !important; }
+.xl-bsprint { display: flex; gap: 30px; }
+.xl-bsprint .xl-bsform { width: 260px; flex: none; }
+.xl-preview { width: 360px; height: 480px; background: #fff; border: 1px solid #bbb; box-shadow: 0 4px 14px rgba(0,0,0,.2); padding: 30px 24px; overflow: hidden; font-size: 8px; }
+.xl-preview.landscape { width: 480px; height: 360px; }
+.xl-preview table { border-collapse: collapse; }
+.xl-preview td { border: 1px solid #eee; padding: 1px 3px; white-space: nowrap; }
+.xl-preview table.fit { width: 100%; table-layout: fixed; }
+.xl-preview table.fit td { overflow: hidden; }
+.xl-ph, .xl-pf { text-align: center; color: #555; margin: 4px 0; }
+.xl-pchart { margin-top: 8px; color: #107c41; }
+
+/* ---------- Excel 啟動畫面 ---------- */
+.xl-home { flex: 1; display: flex; min-height: 0; }
+.xl-home-side { width: 180px; background: #107c41; color: #fff; display: flex; flex-direction: column; padding: 14px 0; }
+.xl-home-side b { padding: 0 20px 14px; font-size: 18px; }
+.xl-home-side button { color: #fff !important; text-align: left; padding: 10px 20px !important; }
+.xl-home-side button:hover, .xl-home-side button.on { background: rgba(255,255,255,.15) !important; }
+.xl-home-main { flex: 1; padding: 16px 30px; overflow: auto; }
+.xl-home-main h2 { font-weight: 300; margin: 0 0 12px; }
+.xl-home-main h3 { font-weight: 600; font-size: 14px; margin: 18px 0 8px; }
+.xl-tpls { display: flex; gap: 16px; flex-wrap: wrap; }
+.xl-tpl { width: 150px; display: flex !important; flex-direction: column; gap: 6px; align-items: flex-start; padding: 4px !important; border-radius: 4px; }
+.xl-tpl:hover { background: #e1efe6 !important; }
+.xl-tplimg { width: 142px; height: 100px; border: 1px solid #ccc; background: repeating-linear-gradient(#fff 0 13px, #e4e4e4 13px 14px), #fff; display: flex; align-items: center; justify-content: center; }
+.xl-tplimg span { background: #107c41; color: #fff; padding: 3px 8px; font-size: 11px; border-radius: 3px; }
+.xl-tplimg.blank { background: repeating-linear-gradient(#fff 0 13px, #e4e4e4 13px 14px), repeating-linear-gradient(90deg, transparent 0 35px, #e4e4e4 35px 36px); }
+.xl-recs { display: flex; flex-direction: column; gap: 2px; }
+.xl-rec { display: flex !important; align-items: center; gap: 10px; padding: 8px 10px !important; border-radius: 4px; text-align: left; }
+.xl-rec small { margin-left: auto; color: #888; }
+.xl-rec:hover { background: #e1efe6 !important; }
+
+/* ---------- 樞紐分析表欄位 ---------- */
+.xl-pane { position: absolute; right: 0; top: 0; bottom: 0; width: 250px; background: #fafafa; border-left: 1px solid #ccc; padding: 8px 10px; overflow-y: auto; z-index: 8; font-size: 12px; }
+.xl-ptitle { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; color: #107c41; }
+.xl-ptitle button { width: 24px; height: 24px; }
+.xl-pane p { margin: 4px 0 8px; }
+.xl-pfield { background: #fff; border: 1px solid #e0e0e0; border-radius: 3px; padding: 4px 6px; margin-bottom: 4px; }
+.xl-pfield.on { border-color: #9ccbad; background: #f0f8f3; }
+.xl-pfield b { display: block; font-weight: 500; }
+.xl-pfield span { display: flex; gap: 3px; margin-top: 3px; }
+.xl-pfield span button { border: 1px solid #ccc !important; border-radius: 3px; padding: 1px 6px !important; font-size: 11px !important; background: #fff !important; }
+.xl-pfield span button.on { background: #107c41 !important; color: #fff !important; border-color: #107c41 !important; }
+.xl-pane .xl-dfield > span { width: 90px; }
+.xl-pareas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.xl-pareas div { min-height: 50px; background: #fff; border: 1px solid #ddd; padding: 3px; }
+.xl-pareas small { color: #777; display: block; }
+.xl-pareas i { display: block; font-style: normal; background: #e1efe6; margin-top: 2px; padding: 1px 4px; }
+
+/* ---------- 示範游標、字幕、標記 ---------- */
+.xl-cursor { position: absolute; left: 640px; top: 360px; width: 26px; height: 34px; z-index: 99999; pointer-events: none; display: none; background: no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'><path d='M2 2 L2 27 L8 21 L12 31 L16 29 L12 20 L21 20 Z' fill='white' stroke='black' stroke-width='1.8' stroke-linejoin='round'/></svg>"); filter: drop-shadow(1px 2px 2px rgba(0,0,0,.4)); }
+.xl-cursor.on { display: block; }
+.xl-say { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); max-width: 900px; background: rgba(12,60,34,.92); color: #fff; padding: 10px 20px; border-radius: 22px; font-size: 18px; z-index: 99998; pointer-events: none; opacity: 0; transition: opacity .25s; box-shadow: 0 6px 20px rgba(0,0,0,.3); text-align: center; line-height: 1.5; }
+.xl-say.on { opacity: 1; }
+.xl-ripple { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 3px solid #2f80ff; z-index: 99997; pointer-events: none; animation: xlrip .6s ease-out forwards; }
+.xl-ripple.right { border-color: #ff7a1a; } .xl-ripple.dbl { animation-iteration-count: 2; animation-duration: .3s; } .xl-ripple.drag { border-color: #2fbf71; }
+@keyframes xlrip { to { transform: scale(4); opacity: 0; } }
+.xl-mark { position: absolute; z-index: 99996; pointer-events: none; border: 4px solid #ff4d6d; border-radius: 8px; box-shadow: 0 0 0 4000px rgba(0,0,0,.22), 0 0 20px #ff4d6d; animation: xlmark 1.2s infinite; display: none; }
+.xl-mark.on { display: block; }
+@keyframes xlmark { 50% { border-color: #ffd23f; box-shadow: 0 0 0 4000px rgba(0,0,0,.22), 0 0 30px #ffd23f; } }

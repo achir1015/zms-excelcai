@@ -1,0 +1,11 @@
+﻿<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>虛擬 Excel 測試</title>
+<link rel="stylesheet" href="../css/excel.css"><style>body{margin:10px;background:#eee;font-family:sans-serif}#host{width:100%;max-width:1400px}#log{font-size:12px;height:120px;overflow:auto;background:#fff;margin-top:8px;padding:4px;white-space:pre}</style></head>
+<body><div id="host"></div><div id="log"></div>
+<script src="../js/excel/calc.js"></script><script src="../js/excel/model.js"></script><script src="../js/excel/core.js"></script><script src="../js/excel/act.js"></script><script src="../js/excel/input.js"></script><script src="../js/excel/check.js"></script><script src="../js/excel/task.js"></script>
+<script>
+const sim = Excel.create(document.getElementById('host'), {});
+window.sim = sim;
+const q = new URLSearchParams(location.search);
+sim.setup(q.get('scene') === 'off' ? { scene: 'off' } : { scene: 'excel', sheets: [{ name: '業績', data: [['姓名','地區','一月','二月','合計'],['王小明','北區',120,135,''],['李美華','南區',98,110,''],['陳大同','北區',150,142,''],['林志玲','中區',87,95,''],['張家豪','南區',132,128,'']] }] });
+sim.on((ev)=>{ const d=document.getElementById('log'); d.textContent = JSON.stringify(ev)+'\n'+d.textContent; });
+</script></body></html>

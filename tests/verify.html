@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>課程題目自動檢查</title>
+<link rel="stylesheet" href="../css/excel.css"><style>body{font:13px sans-serif;margin:10px}.bad{color:#c00}.ok{color:#080}</style></head>
+<body><h3>課程題目自動檢查</h3><div id="sum"></div><pre id="out"></pre>
+<script src="../js/excel/calc.js"></script><script src="../js/excel/model.js"></script><script src="../js/excel/core.js"></script><script src="../js/excel/act.js"></script><script src="../js/excel/input.js"></script><script src="../js/excel/check.js"></script><script src="../js/excel/task.js"></script><script src="../js/course.js"></script>
+<script>
+window.results = null;
+async function runAll(filter, max) {
+  const base = location.pathname.replace(/tests\/verify\.html$/, '');
+  const _f = window.fetch; window.fetch = (u, o) => _f(u.startsWith('assets') ? base + u : u, o);
+  await Course.load();
+  const res = []; const out = document.getElementById('out');
+  for (const L of Course.lessons) {
+    if (filter && !L.id.startsWith(filter)) continue;
+    // 講解的聚光框目標要找得到
+    for (const [i, sec] of (L.explain || []).entries()) {
+      if (!sec.show) continue;
+      const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-3000px;top:0;width:1280px'; document.body.append(host);
+      const sim = Excel.create(host, {}); sim.setup(sec.show.setup || {});
+      const ok = !!Excel.findEl(sim, sec.show.mark);
+      sim.destroy(); host.remove();
+      res.push({ id: L.id + '/講解' + (i + 1), title: sec.h, ok, problem: ok ? '' : '聚光框目標找不到：' + sec.show.mark });
+    }
+    for (const tpl of L.exercises) {
+      const params = tpl.params || {}; const keys = Object.keys(params);
+      let combos = [{}];
+      for (const k of keys) { const nx = []; for (const o of combos) for (const v of params[k]) nx.push(Object.assign({}, o, { [k]: v })); combos = nx; }
+      for (const v of combos.slice(0, max || 12)) {
+        const ex = Course.instantiate(L, tpl, v);
+        let r; try { r = await Excel.verify(ex); } catch (e) { r = { ok: false, problem: 'JS 錯誤：' + e.message }; }
+        const line = (r.ok ? 'OK  ' : 'BAD ') + L.id + '/' + tpl.id + ' ' + ex.title + (r.ok ? '' : ' → ' + r.problem);
+        res.push({ id: L.id + '/' + tpl.id, title: ex.title, ok: r.ok, problem: r.problem });
+        out.textContent += line + '\n';
+      }
+    }
+  }
+  window.results = res;
+  document.getElementById('sum').textContent = '通過 ' + res.filter(r => r.ok).length + ' / ' + res.length;
+  return res;
+}
+</script></body></html>
